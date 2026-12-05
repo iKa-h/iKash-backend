@@ -236,6 +236,16 @@ model Waitlist {
   @@map("waitlist")
 }
 
+model FeatureFlag {
+  key         String   @id
+  enabled     Boolean
+  description String?
+  createdAt   DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt   DateTime @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  @@map("feature_flags")
+}
+
 
 enum app_role {
   user

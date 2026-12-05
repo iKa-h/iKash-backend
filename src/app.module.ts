@@ -6,6 +6,7 @@ import { AppController } from './app.controller';
 import { AppService } from './app.service';
 import { CustomThrottlerGuard } from './common/guards/custom-throttler.guard';
 import { CsrfGuard } from './common/guards/csrf.guard';
+import { FeatureFlagModule } from './common/feature-flags/feature-flag.module';
 import { ScheduleModule } from '@nestjs/schedule';
 import { PrismaModule } from '../prisma/prisma.module'; // <- si tu prisma.module.ts estÃ¡ en raÃ­z, ajusta este import
 import { UsersModule } from './modules/users/user.module';
@@ -30,6 +31,7 @@ import { EnvValidationService } from './common/services/env-validation.service';
     ScheduleModule.forRoot(),
     ConfigModule.forRoot({ isGlobal: true }),
     PrismaModule,
+    FeatureFlagModule,
     HealthModule,
     UsersModule,
     OfferModule,
